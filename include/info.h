@@ -2,11 +2,9 @@
 #define INFO
 #include <stdlib.h>
 
-#define DEFAULT_COUNT_TEXT 4
-#define DEFAULT_LEN_SENTENCE 16
 
 typedef struct {
-    char* ch;
+    char* chars;
     size_t real_len;
     size_t max_len;
 } Sentence;
