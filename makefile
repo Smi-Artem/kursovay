@@ -1,18 +1,28 @@
+CC = gcc
 
-CC=gcc
+CFLAGS = -Wall -Wextra -g -fsanitize=address,undefined -fno-omit-frame-pointer
+LDFLAGS = -fsanitize=address,undefined
 
 SRC_DIR = src
 INC_DIR = include
+BUILD_DIR = build
 
-SOURCES = $(SRC_DIR)/main.c $(SRC_DIR)/input.c
-OBJECTS = $(SOURCES:.c=.o)
-HEADERS = $(INC_DIR)/info.h $(INC_DIR)/input.h
-TARGET = cw
+SOURCES = $(wildcard $(SRC_DIR)/*.c)
+OBJECTS = $(SOURCES:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
+HEADERS = $(wildcard $(INC_DIR)/*.h)
+
+TARGET = $(BUILD_DIR)/cw
 
 all: $(TARGET)
 
 $(TARGET): $(OBJECTS)
-	$(CC) $(OBJECTS) -o $@
+	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
 
-$(SRC_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
-	$(CC) $(CFLAGS) -c $< -o $@ //тут флаг
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
+	mkdir -p $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(BUILD_DIR)
+
+.PHONY: all clean

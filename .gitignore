@@ -1,1 +1,6 @@
-cw
+build/
+*.o
+*.dSYM/
+
+
+.DS_Store
