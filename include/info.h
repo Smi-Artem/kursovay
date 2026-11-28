@@ -6,6 +6,9 @@
 #define MIN_COMMAND 0
 #define MAX_COMMAND 6
 
+#define TRUE 1
+#define FALSE 0
+
 typedef struct {
     char* chars;
     size_t real_len;

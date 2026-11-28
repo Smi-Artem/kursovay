@@ -6,9 +6,6 @@
 #include "../include/info.h"
 #include "../include/input.h"
 
-#define TRUE 1
-#define FALSE 0
-
 int read_command(long long int * const command) {
     
     if (scanf("%lld", command) != 1) {
