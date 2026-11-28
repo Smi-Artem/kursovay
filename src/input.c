@@ -1,26 +1,27 @@
 
 
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "../include/info.h"
 #include "../include/input.h"
 
-#define ERROR 1
-#define SUCCESS 0
+#define TRUE 1
+#define FALSE 0
 
 int is_end_sentence(char ch)
 {
     if (ch == '.')
-        return 1;
+        return TRUE;
 
     if (ch == '!')
-        return 1;
+        return TRUE;
 
     if (ch == '?')
-        return 1;
+        return TRUE;
 
-    return 0;
+    return FALSE;
 }
 
 int append_char(Sentence *line, char ch)
@@ -28,12 +29,12 @@ int append_char(Sentence *line, char ch)
     if (line->real_len == line->max_len) {
         if (line->max_len > SIZE_MAX / 2) {
             printf("Error: Достигнут лимит значения переменной <max_len> в <append_char()> типа size_t.");
-            return ERROR;
+            return EXIT_FAILURE;
         }
 
         if (line->max_len > SIZE_MAX / (2 * sizeof(char))) {
             printf("Error: Достигнут лимит значения переменной <max_len> в <append_char()> типа size_t.");
-            return ERROR;
+            return EXIT_FAILURE;
         }
 
         size_t max_len = (line->real_len == 0 ? 16 : line->real_len * 2);
@@ -41,7 +42,7 @@ int append_char(Sentence *line, char ch)
 
         if (new_line == NULL) {
             printf("Error: Не удалось выделить память для расширения предложения <line> в <append_char> .");
-            return ERROR;
+            return EXIT_FAILURE;
         }
 
         line->chars = new_line;
@@ -50,14 +51,14 @@ int append_char(Sentence *line, char ch)
 
     line->chars[line->real_len++] = ch;
 
-    return SUCCESS;
+    return EXIT_SUCCESS;
 }
 
 int append_sentence(Text *text, Sentence *line)
 {
-    if (append_char(line, '\0') == ERROR) {
+    if (append_char(line, '\0') == EXIT_FAILURE) {
         printf("Error: Не удалось вставить <\\0> в конец строки.");
-        return ERROR;
+        return EXIT_FAILURE;
     }
 
     line->real_len--;
@@ -65,12 +66,12 @@ int append_sentence(Text *text, Sentence *line)
     if (text->real_count == text->max_count) {
         if (text->max_count > SIZE_MAX / (2 * sizeof(Sentence))) {
             printf("Error: Достигнут лимит значения переменной типа size_t.");
-            return ERROR;
+            return EXIT_FAILURE;
         }
 
         if (text->max_count > SIZE_MAX / 2) {
             printf("Error: Достигнут лимит значения переменной типа size_t.");
-            return ERROR;
+            return EXIT_FAILURE;
         }
 
         size_t max_count = (text->real_count == 0 ? 4 : text->max_count * 2);
@@ -78,7 +79,7 @@ int append_sentence(Text *text, Sentence *line)
 
         if (new_text == NULL) {
             printf("Error: Программа не смогла выделить память под новые предложения.");
-            return ERROR;
+            return EXIT_FAILURE;
         }
 
         text->max_count = max_count;
@@ -88,7 +89,7 @@ int append_sentence(Text *text, Sentence *line)
     text->sentences[text->real_count++] = *line;
     *line = (Sentence){0}; 
 
-    return SUCCESS;
+    return EXIT_SUCCESS;
 }
 
 int read_text(Text *text)
@@ -115,15 +116,15 @@ int read_text(Text *text)
             break;
         }
 
-        if (append_char(&real_line, (char)ch) == ERROR) {
+        if (append_char(&real_line, (char)ch) == EXIT_FAILURE) {
                 free(real_line.chars);
-                return ERROR;
+                return EXIT_FAILURE;
         }
         if (is_end_sentence((char)ch)) {
 
-            if (append_sentence(text, &real_line) == ERROR) {
+            if (append_sentence(text, &real_line) == EXIT_FAILURE) {
                 free(real_line.chars);
-                return ERROR;
+                return EXIT_FAILURE;
             }
 
         } 
@@ -132,12 +133,11 @@ int read_text(Text *text)
     }
 
     if (real_line.real_len > 0) {
-        if (append_sentence(text, &real_line) == ERROR) {
+        if (append_sentence(text, &real_line) == EXIT_FAILURE) {
             free(real_line.chars);
-            return ERROR;
+            return EXIT_FAILURE;
         }
     }
 
-
-    return SUCCESS;
+    return EXIT_SUCCESS;
 }
