@@ -131,7 +131,6 @@ void preprocessing_text(Text *text) {
     // func
 }
 
-
 void function_0(Text *text) {
     preprocessing_text(text);
     print_text(text);

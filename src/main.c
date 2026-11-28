@@ -53,7 +53,6 @@ int main() {
         case 5:
             // func5
             break;
-
     } 
     
     print_text(&text);
