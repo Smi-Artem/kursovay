@@ -17,8 +17,10 @@ int main() {
     if (read_argument(&num_arg1) == EXIT_FAILURE) 
         return EXIT_FAILURE;
 
-    if (read_text(&text) == EXIT_FAILURE) 
+    if (read_text(&text) == EXIT_FAILURE) {
+        memory_work(&text);
         return EXIT_FAILURE;
+    }
     
     
     // switch case
