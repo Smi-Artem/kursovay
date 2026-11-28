@@ -28,7 +28,7 @@ void function_1(Text *text) {
     for (old_index = 0; old_index < text->real_count; old_index++) {
 
         if (text->sentences[old_index].chars != NULL) {
-            text->sentences[new_index++].chars = text->sentences[old_index].chars;
+            text->sentences[new_index++] = text->sentences[old_index];
         
         } else if (text->sentences[old_index].chars == NULL){
             count_deleted_lines++;
