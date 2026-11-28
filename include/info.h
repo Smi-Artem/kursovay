@@ -3,6 +3,8 @@
 #include <stdlib.h>
 
 #define GRADE 5 //оценка курсовой (для вывода)
+#define MIN_COMMAND 0
+#define MAX_COMMAND 6
 
 typedef struct {
     char* chars;

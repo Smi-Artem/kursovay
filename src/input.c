@@ -10,6 +10,31 @@
 #define TRUE 1
 #define FALSE 0
 
+int read_command(long long int * const command) {
+    
+    if (scanf("%lld", command) != 1) {
+        printf("Error: Не удалось считать команду.");
+        return EXIT_FAILURE;
+    }
+
+    if (*command > MAX_COMMAND || *command < MIN_COMMAND) {
+        printf("Error: Введите номер команды от %d до %d.", MIN_COMMAND, MAX_COMMAND);
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
+
+int read_argument(long long int * const argument) {
+
+        if (scanf("%lld", argument) != 1) {
+            printf("Error: Не удалось считать аргумент.");
+            return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
+
 int is_end_sentence(char ch)
 {
     if (ch == '.')
