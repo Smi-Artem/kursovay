@@ -2,6 +2,7 @@
 #define INFO
 #include <stdlib.h>
 
+#define GRADE 5 //оценка курсовой (для вывода)
 
 typedef struct {
     char* chars;

@@ -141,3 +141,14 @@ int read_text(Text *text)
 
     return EXIT_SUCCESS;
 }
+
+int memory_work(Text *text) {
+
+    size_t line_num;
+
+    for (line_num = 0; line_num < text->real_count; line_num++) {
+        free(text->sentences[line_num].chars);
+    }
+
+    return EXIT_SUCCESS;
+}
