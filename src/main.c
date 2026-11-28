@@ -13,17 +13,40 @@ int main() {
 
     if (read_command(&num_command) == EXIT_FAILURE) 
         return EXIT_FAILURE;
-    
-    if (read_argument(&num_arg1) == EXIT_FAILURE) 
-        return EXIT_FAILURE;
+
+    if (num_command == 5) {
+        if (read_argument(&num_arg1) == EXIT_FAILURE) 
+            return EXIT_FAILURE;
+    }
+
+    if (num_command == 6) {
+        help();
+        return EXIT_SUCCESS;
+    }
 
     if (read_text(&text) == EXIT_FAILURE) {
         memory_work(&text);
         return EXIT_FAILURE;
     }
+
+    switch (num_command){
+
+        case 0:
+            break;
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+            break;
+        case 4:
+            break;
+        case 5:
+            // func5
+            break;
+
+    } 
     
-    
-    // switch case
     print_text(&text);
 
 

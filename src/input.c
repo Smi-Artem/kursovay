@@ -1,6 +1,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 #include "../include/info.h"
 #include "../include/input.h"
@@ -123,17 +124,6 @@ int read_text(Text *text)
     Sentence real_line = {0};
 
     while ((ch = getchar()) != EOF) {
-
-        // прочитать и если разрешено постобработку делать при считывании а не потом
-        // то написать:
-
-        /*
-            if(real_line.real_len == 0) {
-                if (isspace(ch))
-                    continue    
-            } 
-        
-        */
 
         if (ch == '\n' && old_ch == '\n') {
             break;
