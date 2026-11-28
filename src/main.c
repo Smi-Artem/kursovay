@@ -1,7 +1,9 @@
 #include <stdio.h>
+
 #include "../include/info.h"
 #include "../include/input.h"
-#include "../include/output.h"
+#include "../include/output.h" 
+#include "../include/functions.h" 
 
 int main() {
 
@@ -28,6 +30,8 @@ int main() {
         memory_work(&text);
         return EXIT_FAILURE;
     }
+
+    preprocessing_text(&text);
 
     switch (num_command){
 
