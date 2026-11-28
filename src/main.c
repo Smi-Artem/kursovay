@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "../include/info.h"
 #include "../include/input.h"
@@ -24,19 +25,23 @@ int main() {
     if (num_command == 6) {
         help();
         return EXIT_SUCCESS;
-    }
+    } 
 
     if (read_text(&text) == EXIT_FAILURE) {
         memory_work(&text);
         return EXIT_FAILURE;
     }
 
+    if (num_command == 0) {
+        function_0(&text);
+        memory_work(&text);
+        return EXIT_SUCCESS;
+    }
+
     preprocessing_text(&text);
 
     switch (num_command){
 
-        case 0:
-            break;
         case 1:
             break;
         case 2:
