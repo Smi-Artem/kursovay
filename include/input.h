@@ -9,6 +9,6 @@ int is_end_sentence(char ch);
 int append_char(Sentence *line, char ch);
 int append_sentence(Text *text, Sentence *line);
 int read_text(Text *text);
-int memory_work(Text *text);
+void memory_work(Text *text);
 
 #endif

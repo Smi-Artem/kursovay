@@ -142,7 +142,7 @@ int read_text(Text *text)
     return EXIT_SUCCESS;
 }
 
-int memory_work(Text *text) {
+void memory_work(Text *text) {
 
     size_t line_num;
 
@@ -150,5 +150,6 @@ int memory_work(Text *text) {
         free(text->sentences[line_num].chars);
     }
 
-    return EXIT_SUCCESS;
+    free(text->sentences);
+    *text = (Text){0};
 }

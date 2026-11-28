@@ -18,9 +18,7 @@ int main() {
 
     // подчистка памяти
 
-    if (memory_work(&text) == EXIT_FAILURE) {
-        return EXIT_FAILURE;
-    }
+    memory_work(&text);
 
     return EXIT_SUCCESS;
 }
