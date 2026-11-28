@@ -43,6 +43,7 @@ int main() {
     switch (num_command){
 
         case 1:
+            function_1(&text);
             break;
         case 2:
             break;
@@ -56,9 +57,6 @@ int main() {
     } 
     
     print_text(&text);
-
-
-    // подчистка памяти
     memory_work(&text);
 
     return EXIT_SUCCESS;
