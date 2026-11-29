@@ -1,13 +1,13 @@
-
+#include <ctype.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <ctype.h>
 
 #include "../include/info.h"
 #include "../include/input.h"
 
-int read_command(long long int * const command) {
-    
+int read_command(long long int *const command)
+{
     if (scanf("%lld", command) != 1) {
         printf("Error: Не удалось считать команду.");
         return EXIT_FAILURE;
@@ -21,11 +21,11 @@ int read_command(long long int * const command) {
     return EXIT_SUCCESS;
 }
 
-int read_argument(long long int * const argument) {
-
-        if (scanf("%lld", argument) != 1) {
-            printf("Error: Не удалось считать аргумент.");
-            return EXIT_FAILURE;
+int read_argument(long long int *const argument)
+{
+    if (scanf("%lld", argument) != 1) {
+        printf("Error: Не удалось считать аргумент.");
+        return EXIT_FAILURE;
     }
 
     return EXIT_SUCCESS;
@@ -108,7 +108,7 @@ int append_sentence(Text *text, Sentence *line)
     }
 
     text->sentences[text->real_count++] = *line;
-    *line = (Sentence){0}; 
+    *line = (Sentence){0};
 
     return EXIT_SUCCESS;
 }
@@ -117,27 +117,24 @@ int read_text(Text *text)
 {
     int ch;
     int old_ch = 0;
-    
+
     Sentence real_line = {0};
 
     while ((ch = getchar()) != EOF) {
-
         if (ch == '\n' && old_ch == '\n') {
             break;
         }
 
         if (append_char(&real_line, (char)ch) == EXIT_FAILURE) {
-                free(real_line.chars);
-                return EXIT_FAILURE;
+            free(real_line.chars);
+            return EXIT_FAILURE;
         }
         if (is_end_sentence((char)ch)) {
-
             if (append_sentence(text, &real_line) == EXIT_FAILURE) {
                 free(real_line.chars);
                 return EXIT_FAILURE;
             }
-
-        } 
+        }
 
         old_ch = ch;
     }
@@ -152,8 +149,8 @@ int read_text(Text *text)
     return EXIT_SUCCESS;
 }
 
-void memory_work(Text *text) {
-
+void memory_work(Text *text)
+{
     size_t line_num;
 
     for (line_num = 0; line_num < text->real_count; line_num++) {

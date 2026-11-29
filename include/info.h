@@ -2,7 +2,7 @@
 #define INFO
 #include <stdlib.h>
 
-#define GRADE 5 //оценка курсовой (для вывода)
+#define GRADE 5 // оценка курсовой (для вывода)
 #define MIN_COMMAND 0
 #define MAX_COMMAND 6
 
@@ -10,14 +10,13 @@
 #define FALSE 0
 
 typedef struct {
-    char* chars;
+    char *chars;
     size_t real_len;
     size_t max_len;
 } Sentence;
 
 typedef struct {
-
-    Sentence* sentences;
+    Sentence *sentences;
     size_t real_count;
     size_t max_count;
 

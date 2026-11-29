@@ -1,5 +1,5 @@
-#include <string.h>
 #include <ctype.h>
+#include <string.h>
 
 #include "../include/info.h"
 #include "../include/input.h"
@@ -8,33 +8,32 @@
 #define SENTENCE_START 1
 #define SENTENCE_NOT_START 0
 
-int lower_str_cmp(const char * str1, const char * str2) {
-
+int lower_str_cmp(const char *str1, const char *str2)
+{
     size_t len1 = strlen(str1);
     size_t len2 = strlen(str2);
     size_t index;
 
     if (len1 != len2)
         return FALSE;
-    
+
     for (index = 0; index < len1; index++) {
         if (tolower(str1[index]) != tolower(str2[index]))
             return FALSE;
     }
 
     return TRUE;
-
 }
 
-void delete_ravm_str(Text *text) {
+void delete_ravm_str(Text *text)
+{
     size_t line_num1 = 0;
     size_t line_num2;
     while (line_num1 < text->real_count) { // usl
-    
+
         long long int index_doubl = -1;
 
         for (line_num2 = line_num1 + 1; line_num2 < text->real_count; line_num2++) {
-            
             if (lower_str_cmp(text->sentences[line_num1].chars, text->sentences[line_num2].chars) == TRUE) {
                 free(text->sentences[line_num2].chars);
                 text->sentences[line_num2] = (Sentence){0};
@@ -42,16 +41,14 @@ void delete_ravm_str(Text *text) {
                     index_doubl = line_num2;
                 }
             }
-        } 
+        }
 
         if (index_doubl != -1) {
             size_t count_null = 1;
             for (size_t index = index_doubl + 1; index < text->real_count; index++) {
-
-                
                 if (text->sentences[index].chars != NULL) {
                     text->sentences[index_doubl++] = text->sentences[index];
-                } else 
+                } else
                     count_null++;
             }
             text->real_count = text->real_count - count_null;
@@ -59,27 +56,23 @@ void delete_ravm_str(Text *text) {
 
         line_num1++;
     }
-         
 }
 
-void preprocessing_text(Text *text) {
-
+void preprocessing_text(Text *text)
+{
     size_t line_num;
     size_t new_line_num = 0;
     size_t max_line_num = text->real_count - 1;
 
 
     for (line_num = 0; line_num < max_line_num + 1; line_num++) {
-
-        int status = SENTENCE_NOT_START; //rename
+        int status = SENTENCE_NOT_START; // rename
         size_t index_ch;
         size_t new_index_ch = 0;
 
         for (index_ch = 0; text->sentences[line_num].chars[index_ch] != '\0'; index_ch++) {
-
             if (status == SENTENCE_NOT_START) {
                 if (isspace(text->sentences[line_num].chars[index_ch])) {
-
                     if (text->sentences[line_num].real_len == 1) {
                         free(text->sentences[line_num].chars);
                         text->sentences[line_num].chars = NULL;
@@ -93,7 +86,6 @@ void preprocessing_text(Text *text) {
             }
 
             if (is_end_sentence(text->sentences[line_num].chars[index_ch])) {
-
                 if (new_index_ch == 0) {
                     free(text->sentences[line_num].chars);
                     text->sentences[line_num].chars = NULL;
@@ -108,11 +100,11 @@ void preprocessing_text(Text *text) {
                 text->sentences[line_num].chars[new_index_ch++] = ' ';
                 continue;
             }
-            
+
             text->sentences[line_num].chars[new_index_ch++] = text->sentences[line_num].chars[index_ch];
         }
 
-        if ( text->sentences[line_num].chars == NULL) {
+        if (text->sentences[line_num].chars == NULL) {
             text->real_count--;
             continue;
         }
@@ -120,7 +112,7 @@ void preprocessing_text(Text *text) {
         text->sentences[line_num].chars[new_index_ch] = '\0';
 
         if (new_line_num != line_num) {
-            text->sentences[new_line_num] = text->sentences[line_num]; 
+            text->sentences[new_line_num] = text->sentences[line_num];
             text->sentences[line_num] = (Sentence){0};
         }
 
@@ -131,8 +123,8 @@ void preprocessing_text(Text *text) {
     // func
 }
 
-void function_0(Text *text) {
+void function_0(Text *text)
+{
     preprocessing_text(text);
     print_text(text);
 }
-    

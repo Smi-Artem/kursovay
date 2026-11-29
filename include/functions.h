@@ -1,10 +1,10 @@
 
 #ifndef FUNCTIONS
-#define FUNCTIONS 
+#define FUNCTIONS
 
 #include "info.h"
 
-int lower_str_cmp(const char * str1, const char * str2);
+int lower_str_cmp(const char *str1, const char *str2);
 void delete_ravm_str(Text *text);
 void preprocessing_text(Text *text);
 

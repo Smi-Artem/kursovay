@@ -1,41 +1,38 @@
-#include "../include/info.h"
 #include "../include/functions.h"
+#include "../include/info.h"
 
 #include <ctype.h>
 
 #define IN_WORD 1
 #define OUT_WORD 0
 
-int is_word_delimiter(char ch) {
-
-
+int is_word_delimiter(char ch)
+{
     char list_ch[] = {'@', '$', '#', '%', '^', '*', '_'};
 
     // Проверка для 4
-    if (isalnum((int)ch) || ch == '-') 
+    if (isalnum((int)ch) || ch == '-')
         return FALSE;
-    
+
     // доп проверка для 5
     for (size_t index = 0; index < (sizeof(list_ch) / sizeof(char)); index++)
-        if (ch == list_ch[index])    
+        if (ch == list_ch[index])
             return FALSE;
 
     return TRUE;
 }
 
-void function_2(Text *text) {
-
+void function_2(Text *text)
+{
     size_t count_null = 0;
 
     for (size_t line_num = 0; line_num < text->real_count; line_num++) {
-
         int status = OUT_WORD;
         size_t count_word = 0;
         size_t count_small_word = 0;
         size_t count_alf = 0;
 
         for (size_t index = 0; index < text->sentences[line_num].real_len; index++) {
-            
             if (status == OUT_WORD) {
                 if (is_word_delimiter(text->sentences[line_num].chars[index]) == FALSE) {
                     status = IN_WORD;
@@ -44,7 +41,6 @@ void function_2(Text *text) {
 
             } else if (status == IN_WORD) {
                 if (is_word_delimiter(text->sentences[line_num].chars[index]) == TRUE) {
-                    
                     if (count_alf <= 3)
                         count_small_word++;
 
@@ -56,7 +52,7 @@ void function_2(Text *text) {
                 count_alf++;
             }
         }
-        
+
         if (status == IN_WORD) {
             if (count_alf <= 3)
                 count_small_word++;
@@ -71,7 +67,6 @@ void function_2(Text *text) {
             text->sentences[line_num] = (Sentence){0};
             count_null++;
         }
-  
     }
 
 
@@ -79,14 +74,11 @@ void function_2(Text *text) {
         size_t new_line_num = 0;
 
         for (size_t line_num = 0; line_num < text->real_count; line_num++) {
-
             if (text->sentences[line_num].chars != NULL) {
                 text->sentences[new_line_num++] = text->sentences[line_num];
             }
-
         }
 
         text->real_count = text->real_count - count_null;
     }
-    
 }

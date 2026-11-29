@@ -8,4 +8,4 @@ void start_message();
 void print_text(Text *text);
 void help();
 
-#endif 
+#endif

@@ -1,10 +1,10 @@
 #include <ctype.h>
 
-#include "../include/info.h"
 #include "../include/functions.h"
+#include "../include/info.h"
 
-void function_1(Text *text) {
-
+void function_1(Text *text)
+{
     for (size_t num_line = 0; num_line < text->real_count; num_line++) {
         int status_lower_in_line = FALSE;
 
@@ -26,11 +26,10 @@ void function_1(Text *text) {
     size_t count_deleted_lines = 0;
 
     for (old_index = 0; old_index < text->real_count; old_index++) {
-
         if (text->sentences[old_index].chars != NULL) {
             text->sentences[new_index++] = text->sentences[old_index];
-        
-        } else if (text->sentences[old_index].chars == NULL){
+
+        } else if (text->sentences[old_index].chars == NULL) {
             count_deleted_lines++;
             continue;
         }

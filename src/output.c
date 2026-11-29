@@ -2,12 +2,13 @@
 
 #include "../include/info.h"
 
-void start_message() {
-    printf("Course work for option <%d.7>, created by Artem Smirnov.\n", GRADE);
+void start_message()
+{
+    printf("Course work for option %d.7, created by Artem Smirnov.\n", GRADE);
 }
 
-void print_text(Text *text) {
-
+void print_text(Text *text)
+{
     size_t line_num;
 
     for (line_num = 0; line_num < text->real_count; line_num++) {
@@ -15,8 +16,8 @@ void print_text(Text *text) {
     }
 }
 
-void help() {
-
+void help()
+{
     printf("~ AVAILABLE COMMANDS ~\n\n");
 
     printf("!!! INPUT FORMAT !!!\n");
@@ -40,11 +41,12 @@ void help() {
 
     printf("5 K. Count occurrences of ordered pairs of adjacent words, ignoring case.\n");
     printf("Count only pairs within the same sentence. Include overlapping pairs.\n");
-    printf("Print the K most frequent distinct pairs in lowercase, one per line, in the format <word1 word2: count>.\n");
+    printf("Print the K most frequent distinct pairs in lowercase, one per line, in the format <word1 word2: "
+           "count>.\n");
     printf("If there are fewer than K pairs, print all of them. If there are no pairs, print nothing.\n");
     printf("Sort pairs by decreasing frequency. Break ties lexicographically by Unicode code point,\n");
     printf("comparing the first word and then the second word.\n");
     printf("K must be greater than 0. Otherwise, print \"Error: invalid K\".\n\n");
-    printf("6. help command\n\n"); 
+    printf("6. help command\n\n");
     printf("--This translation was produced with the help of AI and may contain inaccuracies.\n\n");
 }
