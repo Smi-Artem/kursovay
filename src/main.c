@@ -46,6 +46,7 @@ int main() {
             function_1(&text);
             break;
         case 2:
+            function_2(&text);
             break;
         case 3:
             break;
