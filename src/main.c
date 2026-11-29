@@ -49,8 +49,10 @@ int main() {
             function_2(&text);
             break;
         case 3:
+            function_3(&text);
             break;
         case 4:
+            function_4(&text);
             break;
         case 5:
             // func5
