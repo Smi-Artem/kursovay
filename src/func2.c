@@ -1,21 +1,23 @@
+#include <wchar.h>
+#include <wctype.h>
+#include <ctype.h>
+
 #include "../include/functions.h"
 #include "../include/info.h"
-
-#include <ctype.h>
 
 #define IN_WORD 1
 #define OUT_WORD 0
 
-int is_word_delimiter(char ch)
+int is_word_delimiter(wchar_t ch)
 {
-    char list_ch[] = {'@', '$', '#', '%', '^', '*', '_'};
+    wchar_t list_ch[] = {'@', '$', '#', '%', '^', '*', '_'};
 
     // Проверка для 4
-    if (isalnum((int)ch) || ch == '-')
+    if (iswalnum((wint_t)ch) || ch == L'-')
         return FALSE;
 
     // доп проверка для 5
-    for (size_t index = 0; index < (sizeof(list_ch) / sizeof(char)); index++)
+    for (size_t index = 0; index < (sizeof(list_ch) / sizeof(wchar_t)); index++)
         if (ch == list_ch[index])
             return FALSE;
 
@@ -62,7 +64,7 @@ void function_2(Text *text)
             status = OUT_WORD;
         }
 
-        if (count_word == count_small_word && count_word != 0) {
+        if ((count_word == count_small_word) && count_word != 0) {
             free(text->sentences[line_num].chars);
             text->sentences[line_num] = (Sentence){0};
             count_null++;

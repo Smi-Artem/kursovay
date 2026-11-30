@@ -10,7 +10,7 @@
 #define FALSE 0
 
 typedef struct {
-    char *chars;
+    wchar_t *chars;
     size_t real_len;
     size_t max_len;
 } Sentence;

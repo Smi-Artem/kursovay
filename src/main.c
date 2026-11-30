@@ -1,3 +1,4 @@
+#include <locale.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -7,7 +8,10 @@
 #include "../include/output.h"
 
 int main()
-{
+{   
+    if (setlocale(LC_ALL, "en_US.UTF-8") == NULL)
+        return EXIT_SUCCESS;
+
     Text text = {0};
     long long int num_command;
     long long int num_arg1; // 1 аргумент команды

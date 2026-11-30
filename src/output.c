@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <wctype.h>
+#include <wchar.h>
 
 #include "../include/info.h"
 
@@ -12,7 +14,7 @@ void print_text(Text *text)
     size_t line_num;
 
     for (line_num = 0; line_num < text->real_count; line_num++) {
-        printf("%s", text->sentences[line_num].chars);
+        wprintf(L"%ls", text->sentences[line_num].chars);
     }
 }
 
@@ -24,7 +26,7 @@ void help()
     printf("<command number> [additional arguments]\n");
     printf("<text to process>\n\n");
 
-    printf("0. \n\n"); // вывод текста после первичной обязательной обработки
+    printf("0. Output of the text after preprocessing.\n\n"); // вывод текста после первичной обязательной обработки
     printf("1. Remove sentences that contain no lowercase letters.\n\n");
 
     printf("2. Remove sentences in which every word is at most three characters long.\n");

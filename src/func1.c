@@ -1,4 +1,6 @@
-#include <ctype.h>
+#include <wchar.h>
+#include <wctype.h>
+//#include <ctype.h>
 
 #include "../include/functions.h"
 #include "../include/info.h"
@@ -9,7 +11,7 @@ void function_1(Text *text)
         int status_lower_in_line = FALSE;
 
         for (size_t index_ch = 0; index_ch < text->sentences[num_line].real_len; index_ch++) {
-            if (islower((int)text->sentences[num_line].chars[index_ch]) != FALSE) {
+            if (iswlower((wint_t)text->sentences[num_line].chars[index_ch]) != FALSE) {
                 status_lower_in_line = TRUE;
                 break;
             }
