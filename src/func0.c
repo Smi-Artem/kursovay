@@ -29,7 +29,7 @@ void delete_ravm_str(Text *text)
 {
     size_t line_num1 = 0;
     size_t line_num2;
-    while (line_num1 < text->real_count) { // usl
+    while (line_num1 < text->real_count) { 
 
         long long int index_doubl = -1;
 
@@ -91,8 +91,8 @@ void preprocessing_text(Text *text)
                     text->sentences[line_num].chars = NULL;
                     break;
                 }
-                text->sentences[line_num].chars[new_index_ch++] = '\n';
-                text->sentences[line_num].chars[new_index_ch] = '\0';
+
+                text->sentences[line_num].chars[new_index_ch++] = text->sentences[line_num].chars[index_ch]; 
                 break;
             }
 
@@ -109,7 +109,10 @@ void preprocessing_text(Text *text)
             continue;
         }
 
-        text->sentences[line_num].chars[new_index_ch] = '\0';
+        text->sentences[line_num].real_len = new_index_ch;
+
+        append_char(&text->sentences[line_num], '\n');
+        append_char(&text->sentences[line_num], '\0');
 
         if (new_line_num != line_num) {
             text->sentences[new_line_num] = text->sentences[line_num];
@@ -119,8 +122,6 @@ void preprocessing_text(Text *text)
         new_line_num++;
     }
     delete_ravm_str(text);
-    // оставш чась
-    // func
 }
 
 void function_0(Text *text)
