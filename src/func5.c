@@ -11,6 +11,10 @@
 typedef struct {
     wchar_t *first_word;
     wchar_t *second_word;
+    size_t max_len1;
+    size_t max_len2;
+    size_t len1;
+    size_t len2;
     size_t count;
 } WordPair;
 
@@ -22,16 +26,33 @@ typedef struct {
 
 void print_for_func5() {}
 
-void append_char_to_pair(wchar_t *word, wchar_t ch) {
+int compare_revers_pair_sort (const void * a, const void * b) {
+  
+    if ( *(size_t*)a < *(size_t*)b ) return 1;
+    if ( *(size_t*)a == *(size_t*)b ) return 0;   
+
+    return -1;
+}
+
+int append_char_to_pair(wchar_t *word, wchar_t ch, size_t *len, size_t *max_len) {
 
 
-    // if pair_count == max_count
+    if (*len + 1 == *max_len) {
+        size_t new_max_len = (max_len == 0 ? 16: *max_len * 2);
+        wchar_t *tmp_word = realloc(word, sizeof(wchar_t) *  new_max_len);
 
-    size_t len = wcslen(word);
-    // просто доьавляю символ и потом \0
+        if (tmp_word == NULL) {
+            printf("Error: не удалось выделить память под расширение слова.");
+            return EXIT_FAILURE;
+        }
 
+        word = tmp_word;
+        tmp_word = NULL;
+        *max_len = new_max_len;
+    }
 
-
+    word[*len++] = ch;
+    word[*len] = L'\0';
 }
 
 int append_pair_to_list(Pair_list* pair_list, WordPair* pair) {
@@ -60,8 +81,8 @@ int append_pair_to_list(Pair_list* pair_list, WordPair* pair) {
     return EXIT_SUCCESS;
 
 }
-
-size_t check_pair_in(Pair_list *pair_list, WordPair *real_pair) { //index иначе
+// заменить мб на встроенную
+long long int check_pair_in(Pair_list *pair_list, WordPair *real_pair) { //index иначе
 
     for (size_t index_pair = 0; index_pair < pair_list->pair_count; index_pair++) {
         if (!wcscoll (pair_list->pair[index_pair].first_word, real_pair->first_word) && !wcscoll (pair_list->pair[index_pair].second_word, real_pair->second_word)) {
@@ -88,12 +109,16 @@ void function_5(Text *text, long long int k) {
     
     for (size_t num_line = 0; num_line < text->real_count; num_line++) {
         
-        WordPair *tmp_pair_array = calloc(k, sizeof(WordPair));
-
+        Pair_list tmp_pair_array = {0};
+        tmp_pair_array.pair = calloc(k, sizeof(WordPair));
+    
         // tmp_pair_array == NULL проверка
 
         int status = OUT_WORD; 
         size_t count_word = 0;
+
+        WordPair pair1 = {0};
+        WordPair pair2 = {0};
 
         for (size_t index_ch = 0; index_ch < text->sentences[num_line].real_len; index_ch++) {
 
@@ -105,39 +130,81 @@ void function_5(Text *text, long long int k) {
                 status = IN_WORD;
             }
 
-            if (status == IN_WORD)
+            if (status == IN_WORD) {
                 if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == TRUE) {
                     status = OUT_WORD;
+                    if (count_word == 0) {
+                        count_word++;
+                        continue;
+                    }
+
+                    long long int index_pair = check_pair_in(&tmp_pair_array, &pair1);
+                    
+                    if (index_pair != -1) {
+                        tmp_pair_array.pair[index_pair].count++;
+                    } else {
+                        append_pair_to_list(&tmp_pair_array, &pair1);
+                        pair1 = pair2;
+                        pair2 = (WordPair){0};
+                    
                     count_word++;
+                    // добавить слово в список наш или увеличить ++
+                    // pair1 add to list || pair1 = pair2 || paar2 = 0
+
                     // тут нужно подумать или вести временнные переменные типа Sentence
                     // или может по буквам добавлятть и после каждой буквы \0
                     // сохранить слово как второе и первое следующего
                     //qsort по кол-во вхождений
+                    }
+                } else if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == FALSE) {
 
-                }
+                    if (count_word == 0) {
+                        append_char_to_pair(pair1.first_word, text->sentences[num_line].chars[index_ch], &pair1.len1, &pair1.max_len1);
+                    } else {
+                        append_char_to_pair(pair1.second_word, text->sentences[num_line].chars[index_ch], &pair1.len2, &pair1.max_len2);
+                        append_char_to_pair(pair2.first_word, text->sentences[num_line].chars[index_ch], &pair2.len1, &pair2.max_len1);
+                    }
         
+                }
             //  for до счетчика пар
             //  если пара есть то +1 иначе append_pair()
 
-            
-            
-          
-
-
-
-
-
-
+            }
         }
 
+
+        qsort(tmp_pair_array.pair, tmp_pair_array.pair_count, sizeof(WordPair), compare_revers_pair_sort);  
+
+        //for (size_t i = 0; tmp_pair_array.pair > ;i++) {
+
+        // 4 2 1 | k = 2
+
+        // 3 / 5
+         
+        // if (элемент[к] > текущий) break
+
+        // if (элемент[к] < текущий && элемент[к - 1] > текущий)
+            //элемент[к] = текущий
+
+        // если равенство нужно актуализировать то тут добавить ==
+        //} 
+        //if (элемент[0] < текущий) то элемент[0] = текущий
+
+    //. k  0 1 2
+
+        free(pair1.first_word);
+        free(pair2.first_word);
+        free(pair1.second_word);
+        free(pair2.second_word);
+
+        pair1 = (WordPair){0};
+        pair2 = (WordPair){0};
         
-
-
-
-
-
-
+        for (size_t i = 0; i < tmp_pair_array.pair_count; i++) {
+            free(tmp_pair_array.pair[i].first_word);
+            free(tmp_pair_array.pair[i].second_word);
+        }
+        free(tmp_pair_array.pair);
+        tmp_pair_array = (Pair_list){0};
     }
-
-
 }
