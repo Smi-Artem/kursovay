@@ -24,35 +24,54 @@ typedef struct {
     size_t max_count;
 } Pair_list;
 
-void print_for_func5() {}
+void print_for_func5(Pair_list *pair_list, size_t k) {
 
-int compare_revers_pair_sort (const void * a, const void * b) {
-  
-    if ( *(size_t*)a < *(size_t*)b ) return 1;
-    if ( *(size_t*)a == *(size_t*)b ) return 0;   
+    for (size_t num_pair = 0; num_pair < k && num_pair < pair_list->pair_count; num_pair++) {
+        wprintf(L"%ls %ls: %zu\n", pair_list->pair[num_pair].first_word, pair_list->pair[num_pair].second_word, pair_list->pair[num_pair].count);
+    }
 
-    return -1;
 }
 
-int append_char_to_pair(wchar_t *word, wchar_t ch, size_t *len, size_t *max_len) {
+int compare_revers_pair_sort (const void * a, const void * b) {
+    
+    WordPair pair1 = *(WordPair*)a;
+    WordPair pair2 = *(WordPair*)b;
+    
+    if ( pair1.count < pair2.count ) return 1;
+    if ( pair1.count > pair2.count ) return -1;   
+
+    int cmp = wcscmp(pair1.first_word, pair2.first_word);
+
+    if (cmp != 0)
+        return cmp;
+
+    return wcscmp(pair1.second_word, pair2.second_word);
+}
 
 
-    if (*len + 1 == *max_len) {
-        size_t new_max_len = (max_len == 0 ? 16: *max_len * 2);
-        wchar_t *tmp_word = realloc(word, sizeof(wchar_t) *  new_max_len);
+// тут изменил
+int append_char_to_pair(wchar_t **word, wchar_t ch, size_t *len, size_t *max_len) {
+
+
+    if (*len + 1 >= *max_len) {
+        size_t new_max_len = (*max_len == 0 ? 16: *max_len * 2);
+        wchar_t *tmp_word = realloc(*word, sizeof(wchar_t) *  new_max_len);
+        // изменил из за добавления **word вместо *word
 
         if (tmp_word == NULL) {
             printf("Error: не удалось выделить память под расширение слова.");
             return EXIT_FAILURE;
         }
 
-        word = tmp_word;
+        *word = tmp_word; //изменил из за **word
         tmp_word = NULL;
         *max_len = new_max_len;
     }
+    // изменил из за **word
+    (*word)[(*len)++] = towlower(ch);
+    (*word)[*len] = L'\0';
 
-    word[*len++] = ch;
-    word[*len] = L'\0';
+    return EXIT_SUCCESS;
 }
 
 int append_pair_to_list(Pair_list* pair_list, WordPair* pair) {
@@ -72,7 +91,7 @@ int append_pair_to_list(Pair_list* pair_list, WordPair* pair) {
 
         pair_list->max_count = max_cnt;
 
-        pair_list = tmp_list;
+        pair_list->pair = tmp_list;
         tmp_list = NULL;
     }   
 
@@ -81,8 +100,8 @@ int append_pair_to_list(Pair_list* pair_list, WordPair* pair) {
     return EXIT_SUCCESS;
 
 }
-// заменить мб на встроенную
-long long int check_pair_in(Pair_list *pair_list, WordPair *real_pair) { //index иначе
+
+long long int check_pair_in(Pair_list *pair_list, WordPair *real_pair) { 
 
     for (size_t index_pair = 0; index_pair < pair_list->pair_count; index_pair++) {
         if (!wcscoll (pair_list->pair[index_pair].first_word, real_pair->first_word) && !wcscoll (pair_list->pair[index_pair].second_word, real_pair->second_word)) {
@@ -92,11 +111,11 @@ long long int check_pair_in(Pair_list *pair_list, WordPair *real_pair) { //index
     return -1;
 }
 
-void function_5(Text *text, long long int k) {
+int function_5(Text *text, long long int k) {
 
     if (k <= 0) {
         printf("Error: invalid K.");
-        return;     
+        return EXIT_FAILURE;     
     }
 
     Pair_list pair_array = {0};
@@ -104,7 +123,7 @@ void function_5(Text *text, long long int k) {
 
     if (pair_array.pair == NULL) {
         printf("Error: Не удалось выделить память под кучу с парами.");
-        return;
+        return EXIT_FAILURE;
     }
     
     for (size_t num_line = 0; num_line < text->real_count; num_line++) {
@@ -112,11 +131,14 @@ void function_5(Text *text, long long int k) {
         Pair_list tmp_pair_array = {0};
         tmp_pair_array.pair = calloc(k, sizeof(WordPair));
     
-        // tmp_pair_array == NULL проверка
+        if (tmp_pair_array.pair == NULL) {
+            printf("Error: Не удалось выделить память под кучу.");
+            return EXIT_FAILURE;
+        }
 
         int status = OUT_WORD; 
-        size_t count_word = 0;
 
+        size_t count_word = 0;
         WordPair pair1 = {0};
         WordPair pair2 = {0};
 
@@ -133,6 +155,7 @@ void function_5(Text *text, long long int k) {
             if (status == IN_WORD) {
                 if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == TRUE) {
                     status = OUT_WORD;
+                    
                     if (count_word == 0) {
                         count_word++;
                         continue;
@@ -142,11 +165,14 @@ void function_5(Text *text, long long int k) {
                     
                     if (index_pair != -1) {
                         tmp_pair_array.pair[index_pair].count++;
+                        free(pair1.first_word);
+                        free(pair1.second_word);          
                     } else {
+                        pair1.count = 1;
                         append_pair_to_list(&tmp_pair_array, &pair1);
-                        pair1 = pair2;
-                        pair2 = (WordPair){0};
-                    
+                    }
+                    pair1 = pair2;
+                    pair2 = (WordPair){0};
                     count_word++;
                     // добавить слово в список наш или увеличить ++
                     // pair1 add to list || pair1 = pair2 || paar2 = 0
@@ -155,9 +181,9 @@ void function_5(Text *text, long long int k) {
                     // или может по буквам добавлятть и после каждой буквы \0
                     // сохранить слово как второе и первое следующего
                     //qsort по кол-во вхождений
-                    }
+                    
                 } else if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == FALSE) {
-
+                    // добавлять в общий массив
                     if (count_word == 0) {
                         append_char_to_pair(pair1.first_word, text->sentences[num_line].chars[index_ch], &pair1.len1, &pair1.max_len1);
                     } else {
@@ -166,32 +192,23 @@ void function_5(Text *text, long long int k) {
                     }
         
                 }
-            //  for до счетчика пар
-            //  если пара есть то +1 иначе append_pair()
-
             }
         }
 
 
         qsort(tmp_pair_array.pair, tmp_pair_array.pair_count, sizeof(WordPair), compare_revers_pair_sort);  
 
-        //for (size_t i = 0; tmp_pair_array.pair > ;i++) {
+        for (size_t index = 0; index < k && index < tmp_pair_array.pair_count; index++) {
+            long long int index_pair = check_pair_in(&pair_array, &tmp_pair_array.pair[index]);
+            if (index_pair != -1 && pair_array.pair[index_pair].count <= tmp_pair_array.pair[index].count) {
+                continue;
+            }
 
-        // 4 2 1 | k = 2
+            append_pair_to_list(&pair_array, &tmp_pair_array.pair[index]);
+        }
 
-        // 3 / 5
-         
-        // if (элемент[к] > текущий) break
 
-        // if (элемент[к] < текущий && элемент[к - 1] > текущий)
-            //элемент[к] = текущий
-
-        // если равенство нужно актуализировать то тут добавить ==
-        //} 
-        //if (элемент[0] < текущий) то элемент[0] = текущий
-
-    //. k  0 1 2
-
+        // clean memor
         free(pair1.first_word);
         free(pair2.first_word);
         free(pair1.second_word);
@@ -200,6 +217,7 @@ void function_5(Text *text, long long int k) {
         pair1 = (WordPair){0};
         pair2 = (WordPair){0};
         
+
         for (size_t i = 0; i < tmp_pair_array.pair_count; i++) {
             free(tmp_pair_array.pair[i].first_word);
             free(tmp_pair_array.pair[i].second_word);
@@ -207,4 +225,15 @@ void function_5(Text *text, long long int k) {
         free(tmp_pair_array.pair);
         tmp_pair_array = (Pair_list){0};
     }
+
+    qsort(pair_array.pair, pair_array.pair_count, sizeof(WordPair), compare_revers_pair_sort);
+    print_for_func5(&pair_array, k);
+
+    for (size_t num_pair = 0; num_pair < pair_array.pair_count; num_pair++) {
+        free(pair_array.pair[num_pair].first_word);
+        free(pair_array.pair[num_pair].second_word);
+    }
+    free(pair_array.pair);
+    pair_array = (Pair_list){0};
+
 }
