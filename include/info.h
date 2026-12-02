@@ -1,6 +1,7 @@
 #ifndef INFO
 #define INFO
 #include <stdlib.h>
+#include <wchar.h>
 
 #define GRADE 5 // оценка курсовой (для вывода)
 #define MIN_COMMAND 0
@@ -19,6 +20,6 @@ typedef struct {
     Sentence *sentences;
     size_t real_count;
     size_t max_count;
-
 } Text;
+
 #endif

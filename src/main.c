@@ -9,8 +9,10 @@
 
 int main()
 {   
-    if (setlocale(LC_ALL, "en_US.UTF-8") == NULL)
+    if (setlocale(LC_ALL, "ru_RU.UTF-8") == NULL && setlocale(LC_ALL, "C.UTF-8") == NULL) {
+        printf("Error: UTF-8 locale not found.\n");
         return EXIT_SUCCESS;
+    }
 
     Text text = {0};
     long long int num_command;
@@ -21,14 +23,14 @@ int main()
     if (read_command(&num_command) == EXIT_FAILURE)
         return EXIT_SUCCESS;
 
-    if (num_command == 5) {
-        if (read_argument(&num_arg1) == EXIT_FAILURE)
+    switch (num_command) {
+        case 5:
+            if (read_argument(&num_arg1) == EXIT_FAILURE)
+                return EXIT_SUCCESS;
+            break;
+        case 6:
+            help();
             return EXIT_SUCCESS;
-    }
-
-    if (num_command == 6) {
-        help();
-        return EXIT_SUCCESS;
     }
 
     if (read_text(&text) == EXIT_FAILURE) {
@@ -36,15 +38,13 @@ int main()
         return EXIT_SUCCESS;
     }
 
-    if (num_command == 0) {
-        function_0(&text);
-        memory_work(&text);
-        return EXIT_SUCCESS;
-    }
-
     preprocessing_text(&text);
 
     switch (num_command) {
+        case 0:
+            function_0(&text);
+            memory_work(&text);
+            return EXIT_SUCCESS;
         case 1:
             function_1(&text);
             break;
@@ -58,8 +58,10 @@ int main()
             function_4(&text);
             break;
         case 5:
-            // func5
-            break;
+            //function_5(&text, num_arg1);
+            memory_work(&text);
+            
+            return EXIT_SUCCESS;
     }
 
     print_text(&text);
