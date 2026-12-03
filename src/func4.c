@@ -5,6 +5,7 @@
 
 #define SUM_FOR_DELETE 13
 
+// Удаляет предложение где сумма цифр = SUM_FOR_DELETE
 void function_4(Text *text)
 {
     size_t count_null = 0;

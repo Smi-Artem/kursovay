@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <wctype.h>
 #include <wchar.h>
 
 #include "../include/info.h"
@@ -9,6 +8,7 @@ void start_message()
     printf("Course work for option %d.7, created by Artem Smirnov.\n", GRADE);
 }
 
+// Выводит на экран текст из структуры Text
 void print_text(Text *text)
 {
     size_t line_num;
@@ -18,6 +18,7 @@ void print_text(Text *text)
     }
 }
 
+// Выводит справку по командам
 void help()
 {
     printf("~ AVAILABLE COMMANDS ~\n\n");
@@ -26,7 +27,8 @@ void help()
     printf("<command number> [additional arguments]\n");
     printf("<text to process>\n\n");
 
-    printf("0. Output of the text after preprocessing.\n\n"); // вывод текста после первичной обязательной обработки
+    printf("0. Output of the text after preprocessing.\n\n"); // вывод текста после первичной обязательной
+                                                              // обработки
     printf("1. Remove sentences that contain no lowercase letters.\n\n");
 
     printf("2. Remove sentences in which every word is at most three characters long.\n");

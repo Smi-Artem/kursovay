@@ -1,6 +1,5 @@
 build/
 *.o
 *.dSYM/
-
-
+.gitignore
 .DS_Store

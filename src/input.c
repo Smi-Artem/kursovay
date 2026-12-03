@@ -2,37 +2,41 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
-//#include <ctype.h>
-//#include <wctype.h>
 
 #include "../include/info.h"
 #include "../include/input.h"
 
+// Считывает номер команды пользователя
+// Возвращет 1 или 0 в зависимости от успешности выполнения
 int read_command(long long int *const command)
 {
     if (scanf("%lld", command) != 1) {
-        wprintf(L"Error: Не удалось считать команду.");
+        printf("Error: Failed to read the command.");
         return EXIT_FAILURE;
     }
 
     if (*command > MAX_COMMAND || *command < MIN_COMMAND) {
-        wprintf(L"Error: Введите номер команды от %d до %d.", MIN_COMMAND, MAX_COMMAND);
+        printf("Error: Enter a command number from %d to %d.", MIN_COMMAND, MAX_COMMAND);
         return EXIT_FAILURE;
     }
 
     return EXIT_SUCCESS;
 }
 
+// Считывает аргумент для команды
+// Возвращет 1 или 0 в зависимости от успешности выполнения
 int read_argument(long long int *const argument)
 {
     if (scanf("%lld", argument) != 1) {
-        wprintf(L"Error: Не удалось считать аргумент.");
+        printf("Error: Failed to read the argument.");
         return EXIT_FAILURE;
     }
 
     return EXIT_SUCCESS;
 }
 
+// Проверяет явл-ся ли символ типа wchar_t символом конца предложения
+// Возвращает 1 если символ - символ конца предложения, иначе 0
 int is_end_sentence(wchar_t ch)
 {
     if (ch == L'.')
@@ -47,16 +51,20 @@ int is_end_sentence(wchar_t ch)
     return FALSE;
 }
 
+// Добавляет символ в структуру предложений Sentence
+// Возвращет 1 или 0 в зависимости от успешности выполнения
 int append_char(Sentence *line, wchar_t ch)
 {
     if (line->real_len == line->max_len) {
         if (line->max_len > SIZE_MAX / 2) {
-            wprintf(L"Error: Достигнут лимит значения переменной <max_len> в <append_char()> типа size_t.");
+            printf("Error: The limit for the variable <max_len> in <append_char()> of type size_t has been "
+                   "reached.");
             return EXIT_FAILURE;
         }
 
         if (line->max_len > SIZE_MAX / (2 * sizeof(wchar_t))) {
-            wprintf(L"Error: Достигнут лимит значения переменной <max_len> в <append_char()> типа size_t.");
+            printf("Error: The limit for the variable <max_len> in <append_char()> of type size_t has been "
+                   "reached.");
             return EXIT_FAILURE;
         }
 
@@ -64,7 +72,7 @@ int append_char(Sentence *line, wchar_t ch)
         wchar_t *new_line = realloc(line->chars, max_len * sizeof(wchar_t));
 
         if (new_line == NULL) {
-            wprintf(L"Error: Не удалось выделить память для расширения предложения <line> в <append_char> .");
+            printf("Error: Failed to allocate memory for extending the sentence <line> at <append_char>.");
             return EXIT_FAILURE;
         }
 
@@ -77,10 +85,12 @@ int append_char(Sentence *line, wchar_t ch)
     return EXIT_SUCCESS;
 }
 
+// Добавляет структуру предлжений Sentenceв в структуру текста Text
+// Возвращет 1 или 0 в зависимости от успешности выполнения
 int append_sentence(Text *text, Sentence *line)
 {
     if (append_char(line, L'\0') == EXIT_FAILURE) {
-        wprintf(L"Error: Не удалось вставить <\\0> в конец строки.");
+        printf("Error: Could not insert <\\0> at the end of the string.");
         return EXIT_FAILURE;
     }
 
@@ -88,12 +98,12 @@ int append_sentence(Text *text, Sentence *line)
 
     if (text->real_count == text->max_count) {
         if (text->max_count > SIZE_MAX / (2 * sizeof(Sentence))) {
-            wprintf(L"Error: Достигнут лимит значения переменной типа size_t.");
+            printf("Error: The limit for a variable of type size_t has been reached.");
             return EXIT_FAILURE;
         }
 
         if (text->max_count > SIZE_MAX / 2) {
-            wprintf(L"Error: Достигнут лимит значения переменной типа size_t.");
+            printf("Error: The limit for a variable of type size_t has been reached.");
             return EXIT_FAILURE;
         }
 
@@ -101,7 +111,7 @@ int append_sentence(Text *text, Sentence *line)
         Sentence *new_text = realloc(text->sentences, sizeof(Sentence) * max_count);
 
         if (new_text == NULL) {
-            wprintf(L"Error: Программа не смогла выделить память под новые предложения.");
+            printf("Error: The program was unable to allocate memory for new sentences.");
             return EXIT_FAILURE;
         }
 
@@ -115,6 +125,8 @@ int append_sentence(Text *text, Sentence *line)
     return EXIT_SUCCESS;
 }
 
+// Считывает текст пользователя из потока stdin в структуру Text
+// Возвращет 1 или 0 в зависимости от успешности выполнения
 int read_text(Text *text)
 {
     wint_t ch;
@@ -151,6 +163,7 @@ int read_text(Text *text)
     return EXIT_SUCCESS;
 }
 
+// Очищает память выделенную для сохранения текста
 void memory_work(Text *text)
 {
     size_t line_num;

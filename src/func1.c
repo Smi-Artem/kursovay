@@ -1,10 +1,10 @@
 #include <wchar.h>
 #include <wctype.h>
-//#include <ctype.h>
 
 #include "../include/functions.h"
 #include "../include/info.h"
 
+// Удаление предложений без строчных букв
 void function_1(Text *text)
 {
     for (size_t num_line = 0; num_line < text->real_count; num_line++) {

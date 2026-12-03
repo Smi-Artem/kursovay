@@ -1,6 +1,6 @@
+#include <ctype.h>
 #include <wchar.h>
 #include <wctype.h>
-#include <ctype.h>
 
 #include "../include/functions.h"
 #include "../include/info.h"
@@ -8,6 +8,8 @@
 #define IN_WORD 1
 #define OUT_WORD 0
 
+// Проверка явл-ся ли символ разделителем слов
+// Возвращет 1 или 0 в зависимости от истиности условия
 int is_word_delimiter(wchar_t ch)
 {
     wchar_t list_ch[] = {'@', '$', '#', '%', '^', '*', '_'};
@@ -24,6 +26,7 @@ int is_word_delimiter(wchar_t ch)
     return TRUE;
 }
 
+// Удаляет предложения с длиной <= 3
 void function_2(Text *text)
 {
     size_t count_null = 0;

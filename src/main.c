@@ -8,7 +8,7 @@
 #include "../include/output.h"
 
 int main()
-{   
+{
     if (setlocale(LC_ALL, "ru_RU.UTF-8") == NULL && setlocale(LC_ALL, "C.UTF-8") == NULL) {
         printf("Error: UTF-8 locale not found.\n");
         return EXIT_SUCCESS;
@@ -60,7 +60,7 @@ int main()
         case 5:
             function_5(&text, num_arg1);
             memory_work(&text);
-            
+
             return EXIT_SUCCESS;
     }
 
