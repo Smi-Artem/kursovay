@@ -22,4 +22,20 @@ typedef struct {
     size_t max_count;
 } Text;
 
+typedef struct {
+    wchar_t *first_word;
+    wchar_t *second_word;
+    size_t max_len1;
+    size_t max_len2;
+    size_t len1;
+    size_t len2;
+    size_t count;
+} WordPair;
+
+typedef struct {
+    WordPair *pair;
+    size_t pair_count;
+    size_t max_count;
+} Pair_list;
+
 #endif

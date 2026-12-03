@@ -58,7 +58,7 @@ int main()
             function_4(&text);
             break;
         case 5:
-            //function_5(&text, num_arg1);
+            function_5(&text, num_arg1);
             memory_work(&text);
             
             return EXIT_SUCCESS;

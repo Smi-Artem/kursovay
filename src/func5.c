@@ -8,21 +8,6 @@
 #define IN_WORD 1
 #define OUT_WORD 0
 
-typedef struct {
-    wchar_t *first_word;
-    wchar_t *second_word;
-    size_t max_len1;
-    size_t max_len2;
-    size_t len1;
-    size_t len2;
-    size_t count;
-} WordPair;
-
-typedef struct {
-    WordPair *pair;
-    size_t pair_count;
-    size_t max_count;
-} Pair_list;
 
 void print_for_func5(Pair_list *pair_list, size_t k) {
 
@@ -82,7 +67,8 @@ int append_pair_to_list(Pair_list* pair_list, WordPair* pair) {
 
         max_cnt = (max_cnt == 0 ? 4 : max_cnt * 2);      
 
-        Pair_list *tmp_list = realloc(pair_list->pair, max_cnt * sizeof(WordPair));
+    
+        WordPair *tmp_list = realloc(pair_list->pair, max_cnt * sizeof(WordPair));
 
         if (tmp_list == NULL) {
             printf("Error: Не удалось выделить память под новый список пар.");
@@ -104,7 +90,7 @@ int append_pair_to_list(Pair_list* pair_list, WordPair* pair) {
 long long int check_pair_in(Pair_list *pair_list, WordPair *real_pair) { 
 
     for (size_t index_pair = 0; index_pair < pair_list->pair_count; index_pair++) {
-        if (!wcscoll (pair_list->pair[index_pair].first_word, real_pair->first_word) && !wcscoll (pair_list->pair[index_pair].second_word, real_pair->second_word)) {
+        if (!wcscmp (pair_list->pair[index_pair].first_word, real_pair->first_word) && !wcscmp (pair_list->pair[index_pair].second_word, real_pair->second_word)) {
             return index_pair;
         }
     }
@@ -119,22 +105,10 @@ int function_5(Text *text, long long int k) {
     }
 
     Pair_list pair_array = {0};
-    pair_array.pair = calloc(k, sizeof(WordPair));
 
-    if (pair_array.pair == NULL) {
-        printf("Error: Не удалось выделить память под кучу с парами.");
-        return EXIT_FAILURE;
-    }
-    
     for (size_t num_line = 0; num_line < text->real_count; num_line++) {
         
         Pair_list tmp_pair_array = {0};
-        tmp_pair_array.pair = calloc(k, sizeof(WordPair));
-    
-        if (tmp_pair_array.pair == NULL) {
-            printf("Error: Не удалось выделить память под кучу.");
-            return EXIT_FAILURE;
-        }
 
         int status = OUT_WORD; 
 
@@ -185,10 +159,10 @@ int function_5(Text *text, long long int k) {
                 } else if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == FALSE) {
                     // добавлять в общий массив
                     if (count_word == 0) {
-                        append_char_to_pair(pair1.first_word, text->sentences[num_line].chars[index_ch], &pair1.len1, &pair1.max_len1);
+                        append_char_to_pair(&pair1.first_word, text->sentences[num_line].chars[index_ch], &pair1.len1, &pair1.max_len1);
                     } else {
-                        append_char_to_pair(pair1.second_word, text->sentences[num_line].chars[index_ch], &pair1.len2, &pair1.max_len2);
-                        append_char_to_pair(pair2.first_word, text->sentences[num_line].chars[index_ch], &pair2.len1, &pair2.max_len1);
+                        append_char_to_pair(&pair1.second_word, text->sentences[num_line].chars[index_ch], &pair1.len2, &pair1.max_len2);
+                        append_char_to_pair(&pair2.first_word, text->sentences[num_line].chars[index_ch], &pair2.len1, &pair2.max_len1);
                     }
         
                 }
@@ -198,13 +172,45 @@ int function_5(Text *text, long long int k) {
 
         qsort(tmp_pair_array.pair, tmp_pair_array.pair_count, sizeof(WordPair), compare_revers_pair_sort);  
 
-        for (size_t index = 0; index < k && index < tmp_pair_array.pair_count; index++) {
+        for (size_t index = 0; index < (size_t)k && index < tmp_pair_array.pair_count; index++) {
             long long int index_pair = check_pair_in(&pair_array, &tmp_pair_array.pair[index]);
-            if (index_pair != -1 && pair_array.pair[index_pair].count <= tmp_pair_array.pair[index].count) {
+            
+            if (index_pair != -1) {
+                if (pair_array.pair[index_pair].count < tmp_pair_array.pair[index].count) {
+                    pair_array.pair[index_pair].count = tmp_pair_array.pair[index].count;
+                }
                 continue;
             }
 
-            append_pair_to_list(&pair_array, &tmp_pair_array.pair[index]);
+            if (append_pair_to_list(&pair_array, &tmp_pair_array.pair[index]) == EXIT_FAILURE) {
+                free(pair1.first_word);
+                free(pair2.first_word);
+                free(pair1.second_word);
+                free(pair2.second_word);
+
+                pair1 = (WordPair){0};
+                pair2 = (WordPair){0};
+        
+
+                for (size_t i = 0; i < tmp_pair_array.pair_count; i++) {
+                    free(tmp_pair_array.pair[i].first_word);
+                    free(tmp_pair_array.pair[i].second_word);
+                }
+                free(tmp_pair_array.pair);
+                tmp_pair_array = (Pair_list){0};
+                
+                for (size_t num_pair = 0; num_pair < pair_array.pair_count; num_pair++) {
+                    free(pair_array.pair[num_pair].first_word);
+                    free(pair_array.pair[num_pair].second_word);
+                }
+                free(pair_array.pair);
+                pair_array = (Pair_list){0};
+
+                return EXIT_FAILURE;
+            }
+
+            tmp_pair_array.pair[index] = (WordPair){0};
+                
         }
 
 
@@ -236,4 +242,5 @@ int function_5(Text *text, long long int k) {
     free(pair_array.pair);
     pair_array = (Pair_list){0};
 
+    return EXIT_SUCCESS;
 }

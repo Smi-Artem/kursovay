@@ -22,4 +22,11 @@ void function_3(Text *text);
 
 void function_4(Text *text);
 
+void print_for_func5(Pair_list *pair_list, size_t k);
+int compare_revers_pair_sort (const void * a, const void * b);
+int append_char_to_pair(wchar_t **word, wchar_t ch, size_t *len, size_t *max_len);
+int append_pair_to_list(Pair_list* pair_list, WordPair* pair);
+long long int check_pair_in(Pair_list *pair_list, WordPair *real_pair);
+int function_5(Text *text, long long int k);
+
 #endif
