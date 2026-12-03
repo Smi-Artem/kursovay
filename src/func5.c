@@ -57,7 +57,7 @@ int append_char_to_pair(wchar_t **word, wchar_t ch, size_t *len, size_t *max_len
         // изменил из за добавления **word вместо *word
 
         if (tmp_word == NULL) {
-            printf("Error: failed to allocate memory for word expansion.");
+            wprintf(L"Error: failed to allocate memory for word expansion.");
             return EXIT_FAILURE;
         }
 
@@ -85,7 +85,7 @@ int append_pair_to_list(Pair_list *pair_list, WordPair *pair)
         WordPair *tmp_list = realloc(pair_list->pair, max_cnt * sizeof(WordPair));
 
         if (tmp_list == NULL) {
-            printf("Error: Failed to allocate memory for the new list of pairs.");
+            wprintf(L"Error: Failed to allocate memory for the new list of pairs.");
             return EXIT_FAILURE;
         }
 
@@ -118,7 +118,7 @@ long long int check_pair_in(Pair_list *pair_list, WordPair *real_pair)
 int function_5(Text *text, long long int k)
 {
     if (k <= 0) {
-        printf("Error: invalid K.");
+        wprintf(L"Error: invalid K.");
         return EXIT_FAILURE;
     }
 
