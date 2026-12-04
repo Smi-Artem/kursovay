@@ -27,8 +27,8 @@ void help()
     wprintf(L"<command number> [additional arguments]\n");
     wprintf(L"<text to process>\n\n");
 
-    wprintf(L"0. Output of the text after preprocessing.\n\n"); 
-                                                            
+    wprintf(L"0. Output of the text after preprocessing.\n\n");
+
     wprintf(L"1. Remove sentences that contain no lowercase letters.\n\n");
 
     wprintf(L"2. Remove sentences in which every word is at most three characters long.\n");
@@ -45,8 +45,8 @@ void help()
 
     wprintf(L"5 K. Count occurrences of ordered pairs of adjacent words, ignoring case.\n");
     wprintf(L"Count only pairs within the same sentence. Include overlapping pairs.\n");
-    wprintf(L"Print the K most frequent distinct pairs in lowercase, one per line, in the format <word1 word2: "
-           "count>.\n");
+    wprintf(L"Print the K most frequent distinct pairs in lowercase, one per "
+            L"line, in the format <word1 word2: count>.\n");
     wprintf(L"If there are fewer than K pairs, print all of them. If there are no pairs, print nothing.\n");
     wprintf(L"Sort pairs by decreasing frequency. Break ties lexicographically by Unicode code point,\n");
     wprintf(L"comparing the first word and then the second word.\n");

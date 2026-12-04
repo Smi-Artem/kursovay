@@ -36,7 +36,7 @@ int read_argument(long long int *const argument)
 }
 
 // Проверяет явл-ся ли символ типа wchar_t символом конца предложения
-// Возвращает 1 если символ - символ конца предложения, иначе 0
+// Возвращает TRUE или FALSE.
 int is_end_sentence(wchar_t ch)
 {
     if (ch == L'.')
@@ -57,14 +57,14 @@ int append_char(Sentence *line, wchar_t ch)
 {
     if (line->real_len == line->max_len) {
         if (line->max_len > SIZE_MAX / 2) {
-            wprintf(L"Error: The limit for the variable <max_len> in <append_char()> of type size_t has been "
-                   "reached.");
+            wprintf(L"Error: The limit for the variable <max_len> "
+                    L"in <append_char()> of type size_t has been reached.");
             return EXIT_FAILURE;
         }
 
         if (line->max_len > SIZE_MAX / (2 * sizeof(wchar_t))) {
-            wprintf(L"Error: The limit for the variable <max_len> in <append_char()> of type size_t has been "
-                   "reached.");
+            wprintf(L"Error: The limit for the variable <max_len> "
+                    L"in <append_char()> of type size_t has been reached.");
             return EXIT_FAILURE;
         }
 
@@ -86,7 +86,7 @@ int append_char(Sentence *line, wchar_t ch)
 }
 
 // Добавляет структуру предлжений Sentenceв в структуру текста Text
-// Возвращет 1 или 0 в зависимости от успешности выполнения
+// Возвращет EXIT_SUCCESS или EXIT_FAILURE.
 int append_sentence(Text *text, Sentence *line)
 {
     if (append_char(line, L'\0') == EXIT_FAILURE) {
@@ -126,7 +126,7 @@ int append_sentence(Text *text, Sentence *line)
 }
 
 // Считывает текст пользователя из потока stdin в структуру Text
-// Возвращет 1 или 0 в зависимости от успешности выполнения
+// Возвращет EXIT_SUCCESS или EXIT_FAILURE.
 int read_text(Text *text)
 {
     wint_t ch;

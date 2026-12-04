@@ -48,10 +48,10 @@ void delete_ravm_str(Text *text)
         if (index_doubl != -1) {
             size_t count_null = 1;
             for (size_t index = index_doubl + 1; index < text->real_count; index++) {
-                if (text->sentences[index].chars != NULL) {
-                    text->sentences[index_doubl++] = text->sentences[index];
-                } else
+                if (text->sentences[index].chars == NULL) {
                     count_null++;
+                } else
+                    text->sentences[index_doubl++] = text->sentences[index];
             }
             text->real_count = text->real_count - count_null;
         }
@@ -74,19 +74,18 @@ void preprocessing_text(Text *text)
         size_t new_index_ch = 0;
 
         for (index_ch = 0; text->sentences[line_num].chars[index_ch] != '\0'; index_ch++) {
-            if (status == SENTENCE_NOT_START) {
-                if (iswspace(text->sentences[line_num].chars[index_ch])) {
-                    if (text->sentences[line_num].real_len == 1) {
-                        free(text->sentences[line_num].chars);
-                        text->sentences[line_num].chars = NULL;
-                        break;
-                    }
+            if (status == SENTENCE_NOT_START && iswspace(text->sentences[line_num].chars[index_ch])) {
+                if (text->sentences[line_num].real_len == 1) {
+                    free(text->sentences[line_num].chars);
+                    text->sentences[line_num].chars = NULL;
+                    break;
+                }
 
-                    text->sentences[line_num].real_len--;
-                    continue;
-                } else
-                    status = SENTENCE_START;
+                text->sentences[line_num].real_len--;
+                continue;
             }
+
+            status = SENTENCE_START;
 
             if (is_end_sentence(text->sentences[line_num].chars[index_ch])) {
                 if (new_index_ch == 0) {

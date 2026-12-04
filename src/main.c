@@ -8,7 +8,7 @@
 #include "../include/output.h"
 
 int main()
-{   
+{
     if (setlocale(LC_ALL, "ru_RU.UTF-8") == NULL && setlocale(LC_ALL, "C.UTF-8") == NULL) {
         wprintf(L"Error: UTF-8 locale not found.\n");
         return EXIT_SUCCESS;

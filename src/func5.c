@@ -28,7 +28,18 @@ void memory_word_pair(Pair_list *pair_array)
     *pair_array = (Pair_list){0};
 }
 
-// Функция компоратор для обратной сортировки пар по количеству их вхождений
+void free_two_pairs(WordPair *pair1, WordPair *pair2)
+{
+    free(pair1->first_word);
+    free(pair2->first_word);
+    free(pair1->second_word);
+    free(pair2->second_word);
+
+    *pair1 = (WordPair){0};
+    *pair2 = (WordPair){0};
+}
+// Функция компоратор для обратной сортировки
+// пар по количеству их вхождений
 int compare_revers_pair_sort(const void *a, const void *b)
 {
     WordPair pair1 = *(WordPair *)a;
@@ -132,86 +143,64 @@ int function_5(Text *text, long long int k)
         WordPair pair2 = {0};
 
         for (size_t index_ch = 0; index_ch < text->sentences[num_line].real_len; index_ch++) {
-            if (status == OUT_WORD) {
-                if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == TRUE)
-                    continue;
+            if (status == OUT_WORD && is_word_delimiter(text->sentences[num_line].chars[index_ch]) == TRUE)
+                continue;
 
-                status = IN_WORD;
-            }
+            status = IN_WORD;
 
-            if (status == IN_WORD) {
-                if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == TRUE) {
-                    status = OUT_WORD;
 
-                    if (count_word == 0) {
-                        count_word++;
-                        continue;
-                    }
+            if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == TRUE) {
+                status = OUT_WORD;
 
-                    long long int index_pair = check_pair_in(&pair_array, &pair1);
-
-                    if (index_pair != -1) {
-                        pair_array.pair[index_pair].count++;
-                        free(pair1.first_word);
-                        free(pair1.second_word);
-                    } else {
-                        pair1.count = 1;
-                        if (append_pair_to_list(&pair_array, &pair1) == EXIT_FAILURE) {
-                            free(pair1.first_word);
-                            free(pair2.first_word);
-                            free(pair1.second_word);
-                            free(pair2.second_word);
-                            memory_word_pair(&pair_array);
-                            return EXIT_FAILURE;
-                        }
-                    }
-
-                    pair1 = pair2;
-                    pair2 = (WordPair){0};
+                if (count_word == 0) {
                     count_word++;
+                    continue;
+                }
 
-                } else if (is_word_delimiter(text->sentences[num_line].chars[index_ch]) == FALSE) {
-                    if (count_word == 0) {
-                        if (append_char_to_pair(&pair1.first_word, text->sentences[num_line].chars[index_ch],
-                                                &pair1.len1, &pair1.max_len1) == EXIT_FAILURE) {
-                            free(pair1.first_word);
-                            free(pair2.first_word);
-                            free(pair1.second_word);
-                            free(pair2.second_word);
-                            memory_word_pair(&pair_array);
-                            return EXIT_FAILURE;
-                        }
-                    } else {
-                        if (append_char_to_pair(&pair1.second_word, text->sentences[num_line].chars[index_ch],
-                                                &pair1.len2, &pair1.max_len2) == EXIT_FAILURE) {
-                            free(pair1.first_word);
-                            free(pair2.first_word);
-                            free(pair1.second_word);
-                            free(pair2.second_word);
-                            memory_word_pair(&pair_array);
-                            return EXIT_FAILURE;
-                        }
-                        if (append_char_to_pair(&pair2.first_word, text->sentences[num_line].chars[index_ch],
-                                                &pair2.len1, &pair2.max_len1) == EXIT_FAILURE) {
-                            free(pair1.first_word);
-                            free(pair2.first_word);
-                            free(pair1.second_word);
-                            free(pair2.second_word);
-                            memory_word_pair(&pair_array);
-                            return EXIT_FAILURE;
-                        }
+                long long int index_pair = check_pair_in(&pair_array, &pair1);
+
+                if (index_pair == -1) {
+                    pair1.count = 1;
+                    if (append_pair_to_list(&pair_array, &pair1) == EXIT_FAILURE) {
+                        free_two_pairs(&pair1, &pair2);
+                        memory_word_pair(&pair_array);
+                        return EXIT_FAILURE;
                     }
+                } else {
+                    pair_array.pair[index_pair].count++;
+                    free(pair1.first_word);
+                    free(pair1.second_word);
+                }
+
+
+                pair1 = pair2;
+                pair2 = (WordPair){0};
+                count_word++;
+
+            } else if (count_word == 0) {
+                if (append_char_to_pair(&pair1.first_word, text->sentences[num_line].chars[index_ch],
+                                        &pair1.len1, &pair1.max_len1) == EXIT_FAILURE) {
+                    free_two_pairs(&pair1, &pair2);
+                    memory_word_pair(&pair_array);
+                    return EXIT_FAILURE;
+                }
+            } else {
+                if (append_char_to_pair(&pair1.second_word, text->sentences[num_line].chars[index_ch],
+                                        &pair1.len2, &pair1.max_len2) == EXIT_FAILURE) {
+                    free_two_pairs(&pair1, &pair2);
+                    memory_word_pair(&pair_array);
+                    return EXIT_FAILURE;
+                }
+                if (append_char_to_pair(&pair2.first_word, text->sentences[num_line].chars[index_ch],
+                                        &pair2.len1, &pair2.max_len1) == EXIT_FAILURE) {
+                    free_two_pairs(&pair1, &pair2);
+                    memory_word_pair(&pair_array);
+                    return EXIT_FAILURE;
                 }
             }
         }
 
-        free(pair1.first_word);
-        free(pair2.first_word);
-        free(pair1.second_word);
-        free(pair2.second_word);
-
-        pair1 = (WordPair){0};
-        pair2 = (WordPair){0};
+        free_two_pairs(&pair1, &pair2);
     }
 
     qsort(pair_array.pair, pair_array.pair_count, sizeof(WordPair), compare_revers_pair_sort);
