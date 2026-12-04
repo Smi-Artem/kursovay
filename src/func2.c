@@ -12,7 +12,7 @@
 // Возвращет 1 или 0 в зависимости от истиности условия
 int is_word_delimiter(wchar_t ch)
 {
-    wchar_t list_ch[] = {'@', '$', '#', '%', '^', '*', '_'};
+    wchar_t list_ch[] = {L'@', L'$', L'#', L'%', L'^', L'*', L'_', L'№'};
 
     // Проверка для 4
     if (iswalnum((wint_t)ch) || ch == L'-')

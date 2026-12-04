@@ -38,6 +38,7 @@ void free_two_pairs(WordPair *pair1, WordPair *pair2)
     *pair1 = (WordPair){0};
     *pair2 = (WordPair){0};
 }
+
 // Функция компоратор для обратной сортировки
 // пар по количеству их вхождений
 int compare_revers_pair_sort(const void *a, const void *b)
@@ -129,7 +130,7 @@ long long int check_pair_in(Pair_list *pair_list, WordPair *real_pair)
 int function_5(Text *text, long long int k)
 {
     if (k <= 0) {
-        wprintf(L"Error: invalid K.");
+        wprintf(L"Error: invalid K");
         return EXIT_FAILURE;
     }
 
