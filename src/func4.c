@@ -1,4 +1,5 @@
 #include <wchar.h>
+#include <wctype.h>
 
 #include "../include/functions.h"
 #include "../include/info.h"
@@ -14,7 +15,7 @@ void function_4(Text *text)
         size_t sum = 0;
 
         for (size_t index = 0; index < text->sentences[line_num].real_len; index++)
-            if (isdigit(text->sentences[line_num].chars[index]))
+            if (iswdigit(text->sentences[line_num].chars[index]))
                 sum += (text->sentences[line_num].chars[index] - L'0');
 
         if (sum == SUM_FOR_DELETE) {
